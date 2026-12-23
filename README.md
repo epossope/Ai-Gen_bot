@@ -1,52 +1,29 @@
-# AI Studio Demo (Public GitHub Version)
+<h1 align="center"><img src="docs/github-cover.svg" alt="AI Studio" width="460"></h1>
 
-This is a safe demo version of the Telegram bot + Mini App.
-It is designed for public GitHub publishing and client showcase.
+Демонстрационный Telegram-бот и Mini App для генерации, редактирования и стилизации изображений.
 
-## What is included
-- Demo Telegram bot flows:
-  - Start menu
-  - Demo generation by prompt
-  - Demo stylization shortcuts
-  - Open Mini App button
-- Demo Mini App:
-  - Sections: Generation, Editing, Stylization
-  - Profile and history
-  - Fake generation result image
-- Backend API with in-memory demo storage
+**Демо · Python · FastAPI · Telegram Mini App**
 
-## What is intentionally removed
-- Real AI provider integrations (Replicate/OpenRouter/etc.)
-- Real payments (Stars/YooKassa/CryptoCloud)
-- Admin production tools
-- Database and production logs pipeline
-- Any secret keys, tokens, private IDs
+## Возможности
 
-## Quick start
-1. Create virtual env and install dependencies:
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-2. Copy env template:
-   ```bash
-   copy .env.example .env
-   ```
-3. Set at least:
-   - `TELEGRAM_BOT_TOKEN` (optional if you only want Mini App/API)
-   - `APP_BASE_URL`
-   - `WEBAPP_URL`
-4. Run:
-   ```bash
-   uvicorn app.main:app --host 0.0.0.0 --port 8000
-   ```
+- Меню бота, ввод запроса и выбор стилизации.
+- Разделы генерации, редактирования, профиля и истории.
+- API и временное хранилище; результат генерации — синтетическая SVG-заглушка.
 
-Open:
-- API health: `http://localhost:8000/health`
-- Mini App: `http://localhost:8000/webapp`
+## Как запустить
 
-## Notes for clients
-- This repository is a showcase/demo only.
-- All billing and external provider actions are mocked.
-- Generation output is a synthetic SVG placeholder.
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+Copy-Item .env.example .env
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+- Mini App: http://localhost:8000/webapp
+- Проверка API: http://localhost:8000/health
+- Для бота установите `START_BOT_IN_API=true`, укажите собственный `TELEGRAM_BOT_TOKEN` и доступный HTTPS-адрес Mini App; для локального API без бота токен не нужен.
+
+## Ограничения
+
+Это демонстрация интерфейса, а не рабочий генератор. Интеграции с AI-провайдерами, реальные платежи, административные инструменты и постоянная база данных отсутствуют. Не используйте демо для хранения пользовательских данных или приёма оплаты.
